@@ -1,0 +1,15 @@
+{
+  "name": "ai-kanban",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "cd src/frontend && npm run dev",
+    "dev:backend": "cd src/backend && npm start",
+    "dev:all": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

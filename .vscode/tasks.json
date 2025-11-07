@@ -1,0 +1,51 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Frontend",
+      "type": "shell",
+      "command": "npm run dev",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": { "regexp": "." },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "."
+        }
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/src/frontend"
+      }
+    },
+    {
+      "label": "Start Backend",
+      "type": "shell",
+      "command": "ts-node-dev --respawn --transpile-only src/index.ts",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "custom",
+        "pattern": { "regexp": "." },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".",
+          "endsPattern": "."
+        }
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/src/backend"
+      }
+    },
+    {
+      "label": "Start Both",
+      "type": "shell",
+      "command": "concurrently \"npm run dev\" \"npm run dev\"",
+      "isBackground": true,
+      "problemMatcher": [],
+      "options": {
+        "cwd": "${workspaceFolder}/src"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* small utility card style used by TaskCard */
+.card {
+  @apply bg-white dark:bg-gray-800 rounded-xl shadow-md p-3 border border-gray-200 dark:border-gray-700;
+}
+
+/* smooth theme transition */
+:root {
+  --bg: #ffffff;
+}
+.dark {
+  --bg: #0b1220;
+}
+.transition-theme {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+body.dragging * {
+  cursor: grabbing !important;
+}
