@@ -1,34 +1,35 @@
 import React, { useEffect } from "react";
 import { useBoard } from "../context/BoardContext";
-import { fetchSuggestions } from "../config/api";
+import { useAISuggestions } from "../context/AISuggestionsContext";
 
 export default function SuggestionsPanel() {
   const { addTask } = useBoard();
-  const [suggestions, setSuggestions] = React.useState<
-    { title: string; description?: string | undefined }[]
-  >([]);
-  const [loading, setLoading] = React.useState(false);
+  const { suggestions, loading, error, fetchSuggestions } = useAISuggestions();
 
+  const userId = "demo-user"; // optional: can also omit for random tasks
+
+  // Fetch suggestions on mount
   useEffect(() => {
-    (async () => {
-      setLoading(true);
-      try {
-        const res = await fetchSuggestions("demo-user");
-        setSuggestions(res.suggestions || []);
-      } catch (err) {
-        setSuggestions([]);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
+    fetchSuggestions(userId);
+  }, [fetchSuggestions, userId]);
 
   return (
     <aside className="w-full md:w-80 p-3">
       <div className="bg-white dark:bg-gray-800 rounded-xl p-4 shadow-sm">
         <h4 className="font-semibold mb-3">AI Suggestions</h4>
+
+        {/* Refresh button */}
+        <button
+          onClick={() => fetchSuggestions(userId)}
+          className="mb-3 text-sm bg-indigo-600 text-white rounded px-3 py-1"
+        >
+          New Suggestions
+        </button>
+
         {loading ? (
           <div className="text-sm text-gray-500">Generating...</div>
+        ) : error ? (
+          <div className="text-sm text-red-500">{error}</div>
         ) : suggestions.length ? (
           suggestions.map((s, i) => (
             <div

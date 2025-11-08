@@ -6,12 +6,10 @@ import pino from "pino";
 import { connectDB } from "./db";
 import { initSocketServer } from "./ws";
 import { initKafka } from "./kafka/producer";
-import path from "path";
 import cors from "cors";
 import boardsRouter from "./routes/boards";
 import tasksRouter from "./routes/tasks";
 import aiRouter from "./routes/ai";
-import suggestionsRouter from "./routes/suggestions";
 
 dotenv.config();
 const logger = pino();
@@ -54,7 +52,6 @@ async function bootstrap() {
   app.use("/api/boards", boardsRouter);
   app.use("/api/tasks", tasksRouter);
   app.use("/api/ai", aiRouter);
-  app.use("/api/suggestions", suggestionsRouter);
 
   const server = http.createServer(app);
   initSocketServer(server);
